@@ -1,0 +1,50 @@
+name: Build plugins
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-plugins-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            label: macOS
+          - os: windows-latest
+            label: Windows
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup
+
+      - name: Build plugins
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          platform="$(dart run tool/glucose_plugin.dart platform-id)"
+          for plugin in MockCGM LibreLink Nightscout DexcomShare; do
+            dart run tool/glucose_plugin.dart build "plugins/$plugin"
+            id="$(python3 -c "import json; print(json.load(open('plugins/$plugin/plugin.json'))['identifier'])")"
+            cp "plugins/$plugin/dist/${id}.nivo" "dist/${id}-${platform}.nivo"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nivo-plugins-${{ matrix.label }}
+          path: dist/*.nivo
+          if-no-files-found: error
