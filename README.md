@@ -12,6 +12,7 @@ Plugins are standalone Dart executables that communicate with the host app via [
 | `plugins/LibreLink/` | `librelink` | LibreLink Up integration |
 | `plugins/Nightscout/` | `nightscout` | Nightscout integration |
 | `plugins/DexcomShare/` | `dexcomshare` | Dexcom Share integration |
+| `plugins/CareLink/` | `carelink` | Medtronic CareLink integration |
 
 ## Local setup
 

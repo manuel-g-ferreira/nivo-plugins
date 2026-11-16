@@ -32,4 +32,14 @@ void main() {
       'HI',
     );
   });
+
+  test('falls back to ST when WT is missing', () {
+    final reading = GlucoseMapper.toProtocolReading({
+      'ST': 'Date(1710000000000)',
+      'Value': 100,
+      'Trend': 'Flat',
+    });
+    expect(reading, isNotNull);
+    expect(reading!['value'], 100);
+  });
 }

@@ -1,0 +1,15 @@
+{
+  "identifier": "carelink",
+  "displayName": "Medtronic CareLink",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "author": "Nivo",
+  "description": "Medtronic CareLink glucose readings via the CareLink Connect (Care Partner) cloud API.",
+  "requiresLogin": true,
+  "entry": {
+    "darwin-arm64": "bin/darwin-arm64/carelink-plugin",
+    "darwin-x64": "bin/darwin-x64/carelink-plugin",
+    "windows-x64": "bin/windows-x64/carelink-plugin.exe",
+    "linux-x64": "bin/linux-x64/carelink-plugin"
+  }
+}

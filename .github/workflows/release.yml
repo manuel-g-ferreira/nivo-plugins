@@ -172,7 +172,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [MockCGM, LibreLink, Nightscout, DexcomShare]
+        plugin: [MockCGM, LibreLink, Nightscout, DexcomShare, CareLink]
         os: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45

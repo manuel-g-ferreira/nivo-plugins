@@ -103,10 +103,28 @@ Optional **`signIn`** object — declarative sign-in form rendered by the host (
 | Field property | Type | Meaning |
 |----------------|------|---------|
 | `key` | string | Setting key. `username` and `password` map to `authenticate` credentials; other keys (e.g. `region`, `accessToken`) are stored in host `pluginSettings` and sent as `options`. |
-| `type` | string | `text`, `secret`, or `select` |
+| `type` | string | `text`, `secret`, `select`, or `webLogin` |
 | `label` | string | Field label (plugin-localized) |
 | `textInput` | string | Optional keyboard hint: `email`, `url`, `number` |
 | `options` | array | For `select`: `[{ "value", "label" }, …]` |
+
+**`webLogin` fields (browser sign-in).** For vendors that sign in through a captcha / OAuth page, a field may use `"type": "webLogin"`:
+
+```json
+{
+  "key": "authCode",
+  "type": "webLogin",
+  "label": "Address after sign-in",
+  "webLogin": {
+    "urlsBy": "region",
+    "urls": { "eu": "https://login.example/authorize?…", "us": "https://…" },
+    "buttonLabel": "Open sign-in",
+    "redirectPrefix": "com.vendor.app:/sso"
+  }
+}
+```
+
+The host shows a button that opens the URL (`urls[<value of the field named by urlsBy>]`, or the first entry) in the browser, plus a text box where the user pastes the address/code the login ends on. The pasted text is sent to `authenticate` as `options[<key>]`; the plugin extracts and exchanges the code. `redirectPrefix` (optional) is the address the login ends on; hosts with an embedded browser (Android, iOS) load the URL in-app, stop at any address starting with it, and fill the field automatically instead of asking the user to paste. Hosts without one use the system browser and the paste box. Hosts that do not know `webLogin` treat it as a plain text field.
 
 When `signIn` is present, the host renders it instead of inferring fields from `authKind`. Plugins should declare region pickers as a `select` field with key `region` rather than relying on `requiresRegionSelection` alone.
 

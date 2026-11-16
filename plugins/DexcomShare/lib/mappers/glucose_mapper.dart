@@ -39,7 +39,10 @@ abstract final class GlucoseMapper {
   }
 
   static Map<String, dynamic>? toProtocolReading(Map<String, dynamic> entry) {
-    final timestamp = _parseTimestamp(entry['WT']);
+    // WT (wall time) is preferred; ST/DT are what the Nightscout clock reads.
+    final timestamp = _parseTimestamp(entry['WT']) ??
+        _parseTimestamp(entry['ST']) ??
+        _parseTimestamp(entry['DT']);
     if (timestamp == null) {
       return null;
     }

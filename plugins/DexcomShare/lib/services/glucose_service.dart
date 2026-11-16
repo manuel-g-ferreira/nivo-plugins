@@ -60,8 +60,8 @@ class GlucoseService {
       return result;
     } on DexcomException catch (e) {
       final message = e.message;
-      if (message.contains('SessionIdNotFound') ||
-          message.contains('SessionNotValid')) {
+      // Any "Session…" error code (SessionIdNotFound, SessionNotValid, …).
+      if (message.contains('Session')) {
         throw DexcomException('Session expired — sign in again');
       }
       rethrow;

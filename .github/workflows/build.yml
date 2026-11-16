@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           platform="$(dart run tool/glucose_plugin.dart platform-id)"
-          for plugin in MockCGM LibreLink Nightscout DexcomShare; do
+          for plugin in MockCGM LibreLink Nightscout DexcomShare CareLink; do
             dart run tool/glucose_plugin.dart build "plugins/$plugin"
             id="$(python3 -c "import json; print(json.load(open('plugins/$plugin/plugin.json'))['identifier'])")"
             cp "plugins/$plugin/dist/${id}.nivo" "dist/${id}-${platform}.nivo"

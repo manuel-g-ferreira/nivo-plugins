@@ -18,5 +18,6 @@
 | LibreLink Up | `librelink` | `plugins/LibreLink/` | [librelink-api-analysis.md](librelink-api-analysis.md) |
 | Nightscout | `nightscout` | `plugins/Nightscout/` | [nightscout-api-analysis.md](nightscout-api-analysis.md) |
 | Dexcom Share | `dexcomshare` | `plugins/DexcomShare/` | [dexcomshare-api-analysis.md](dexcomshare-api-analysis.md) |
+| Medtronic CareLink | `carelink` | `plugins/CareLink/` | [carelink-api-analysis.md](carelink-api-analysis.md) |
 
 Packages install as **`.nivo`** directory bundles. Build with `dart run tool/glucose_plugin.dart build plugins/<Name>`.

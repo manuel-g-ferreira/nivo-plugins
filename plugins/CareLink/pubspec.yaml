@@ -1,0 +1,14 @@
+name: carelink_plugin
+description: Medtronic CareLink CGM plugin for Nivo via the CareLink Connect API (JSON line protocol v1).
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  nivo_plugins:
+    path: ../..
+
+dev_dependencies:
+  test: ^1.25.0
